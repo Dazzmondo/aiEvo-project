@@ -37,9 +37,11 @@
 
 | Check | Result |
 |---|---|
-| New points | |
-| Something that must always be true | |
-| 20% wrong-law test | |
+| New points | Biggest error 0.0114 at the checking points, 0.0114 at 1,000 new points |
+| Must always be true | Holds at 100.0% of 2,000 moments |
+| 20% wrong-law test | The answer moves by 0.00402; the model's own score did not warn us |
+
+**What the law leaves out:** PROPOSED WORDING TO AGREE: air that changes with speed, friction in the chain joints, the rider moving, and swings above small angles (1 m on a 2.5 m chain is about 24 degrees).
 
 ## Limits
 
