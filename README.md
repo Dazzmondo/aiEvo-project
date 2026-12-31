@@ -43,13 +43,13 @@ With these numbers the swing has a period of about 3.2 seconds and loses energy 
 | `notebooks/capstone_step2.ipynb` | The model that learns my law with no data |
 | `notebooks/capstone_step3.ipynb` | The comparison with the example-learner |
 | `notebooks/capstone_step4.ipynb` | The three checks |
-| `notebooks/capstone_step5.ipynb` | The report pack: every result rebuilt in one run, and the language model comparison |
+| `notebooks/capstone_step5.ipynb` | The report pack: every result rebuilt in one run, and the figure for the language model comparison (the llama3.2:1b answers and times are recorded from my own Ollama run and typed into the notebook) |
 
 ## Results
 
-| | My model | Example-learner (best) |
+| | My model | Example-learner (64 noisy examples) |
 |---|---|---|
-| Error against the answer sheet | 0.0058 (biggest, over 30 s) | 1.55 (64 noisy examples) |
+| Error against the answer sheet | 0.0058 (biggest, over 30 s) | 1.55 |
 | Time per answer | about 89 µs | about 3.3 µs |
 | Size (numbers) | 23,720 | 1,186 |
 
@@ -80,7 +80,7 @@ The error is the biggest difference from the answer sheet over the 30 seconds, f
 - **The law is a simplification.** It treats the swing as a spring, which is only accurate for small angles. At 1 m on a 2.5 m chain the swing is at about 24 degrees. It also leaves out the things listed above.
 - **The numbers are assumptions.** The mass, the damping and the chain length are my own choices. The model follows whatever law it is given: when I changed c by 20%, the answer at 15 seconds moved by only 0.004 m, and the model's own score (its loss) did not change enough to warn me.
 - **No real swing was measured.** The answer sheet is the law's own solution, so the model has been checked against the law, not against a real swing.
-- **The new-points error is partly the answer sheet.** The answer sheet has 300 points joined by straight lines, which on its own adds about 0.01 to the error at the sharp peaks of the speed curve. The model's own error is closer to the 0.0058 above.
+- **The new-points error is partly the answer sheet.** The answer sheet has 300 points joined by straight lines, so part of the 0.0114 comes from the answer sheet, not the model, especially at the sharp peaks of the speed curve. The model's own error is closer to the 0.0058 above.
 - **The success test is one point.** It checks the position at 15 seconds only. My model learns the law in 20 windows, each starting from where the previous one ended, so a small error early on is carried forward.
 - **Only 0 to 30 seconds was tested.** Nothing is claimed beyond that.
 - **The race is not equal in size.** My model has 23,720 numbers and the example-learner has 1,186.
